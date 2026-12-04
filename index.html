@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cost of Airline Outages</title>
+<link rel="stylesheet" href="style.css">
+<script src="study-data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="Project links"><strong>AVIATION OPERATIONS STUDY</strong><a href="https://github.com/poudelsv/airline-outage-snowflake">Project repository</a></nav>
+<div class="hero"><p class="eyebrow">2023–2026 · U.S. DOMESTIC FLIGHTS</p><h1>The Cost of<br>Airline Outages</h1>
+<p>American Airlines vs. Delta Air Lines, with a December 2026 recovery cost model.</p></div></header>
+<main>
+<section><div class="heading"><div><p class="eyebrow">OBSERVED · BTS FLIGHT RECORDS</p><h2>How operations recovered</h2></div><label>Event <select id="event"></select></label></div>
+<p id="event-note"></p><div class="table-scroll"><table><thead><tr><th>Day</th><th>Carrier</th><th>Scheduled</th><th>Canceled</th><th>Baseline</th><th>Arrived 15+ min late</th><th>Baseline</th><th>Control days</th></tr></thead><tbody id="history"></tbody></table></div>
+<p class="note">Cancellation rates use scheduled flights. Delay rates use measurable, nondiverted arrivals. Baselines pool nearby same weekdays in the same airport scope.</p></section>
+<section><div class="heading"><div><p class="eyebrow">MODELED · DECEMBER 3, 2026</p><h2>Delta recovery economics</h2></div><label>Scenario <select id="scenario"><option>Low</option><option selected>Base</option><option>High</option></select></label></div>
+<p>Delta reported a brief disruption. December BTS records and internal financials were unavailable. The selections below use explicit assumptions.</p>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="two"><div><h3>Backup break-even</h3><label>Minutes recovered <select id="minutes"><option>15</option><option selected>30</option><option>60</option></select></label><p id="backup" aria-live="polite"></p></div>
+<div><h3>Partner rebooking</h3><p id="rebook" aria-live="polite"></p></div></div>
+<details><summary>Scenario inputs</summary><dl id="assumptions"></dl></details></section>
+<section><h2>Sources</h2><ul id="sources"></ul><p><a href="https://www.transtats.bts.gov/ReleaseInfo.asp">BTS release history</a> · September 2026 latest as of December 4.</p></section>
+</main>
+</body>
+</html>

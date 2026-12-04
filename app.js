@@ -57,7 +57,7 @@ function renderModel() {
   el('rebook').textContent = 'Delta '+money.format(costDL)+' / '+s.delta_hours+
     ' h. Partner '+money.format(costPartner)+' / '+s.partner_hours+' h. Move '+move+
     ' of '+s.eligible_pax+' eligible travelers with '+s.partner_seats+' available seats. Net savings '+
-    money.format(move*net)+' and '+(move*hours)+' passenger-hours. Partner fare must be below '+
+    money.format(move ? move*net : 0)+' and '+(move*hours)+' passenger-hours. Partner fare must be below '+
     money.format(costDL-s.partner_handling-s.partner_care)+'.';
   const assumptions = el('assumptions');
   assumptions.replaceChildren();

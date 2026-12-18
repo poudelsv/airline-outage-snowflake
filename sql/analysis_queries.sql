@@ -70,3 +70,9 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL';
+-- NEWARK / AA — daily measured arrivals (added 2026-12-18)
+-- NEWARK / AA: measured arrivals by day.
+SELECT event_day, measured, late, measured - late AS on_time_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

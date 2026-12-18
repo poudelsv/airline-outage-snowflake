@@ -91,3 +91,10 @@ SELECT event_day, measured, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+-- NOTAM / AA — daily late arrival share (added 2026-12-18)
+-- NOTAM / AA: late arrival share by day.
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

@@ -76,3 +76,11 @@ SELECT event_day, measured, late, measured - late AS on_time_arrivals
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;
+-- NOTAM / DL — worst cancellation day (added 2026-12-18)
+-- NOTAM / DL: worst cancellation day in the window.
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY cancelled DESC
+LIMIT 1;

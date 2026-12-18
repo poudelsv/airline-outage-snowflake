@@ -8,3 +8,11 @@ SELECT event_day, measured, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY event_day;
+-- NEWARK / AA — daily excess cancellations (added 2026-12-18)
+-- NEWARK / AA: excess cancellations by day vs control rate.
+SELECT event_day, scheduled, cancelled,
+  ROUND(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled) AS excess_canc
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

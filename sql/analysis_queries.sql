@@ -98,3 +98,12 @@ SELECT event_day, measured, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
 ORDER BY event_day;
+-- CROWDSTRIKE / DL — cumulative excess cancellations (added 2026-12-18)
+-- CROWDSTRIKE / DL: cumulative excess cancellations.
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

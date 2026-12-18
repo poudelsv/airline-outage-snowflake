@@ -42,3 +42,9 @@ SELECT SUM(diverted) AS diverted, SUM(cancelled) AS cancelled,
         / NULLIF(SUM(diverted) + SUM(cancelled), 0), 1) AS diversion_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+-- CROWDSTRIKE / DL — daily measured arrivals (added 2026-12-18)
+-- CROWDSTRIKE / DL: measured arrivals by day.
+SELECT event_day, measured, late, measured - late AS on_time_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

@@ -130,3 +130,9 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
+-- NOTAM / DL — daily measured arrivals (added 2026-12-19)
+-- NOTAM / DL: measured arrivals by day.
+SELECT event_day, measured, late, measured - late AS on_time_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY event_day;

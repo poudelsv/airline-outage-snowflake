@@ -130,11 +130,11 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
--- CROWDSTRIKE / DL — daily control baseline (added 2026-12-19)
--- CROWDSTRIKE / DL: same-weekday control baseline by day.
+-- NEWARK / DL — daily control baseline (added 2026-12-19)
+-- NEWARK / DL: same-weekday control baseline by day.
 SELECT event_day, control_scheduled, control_cancelled,
   ROUND(100.0 * control_cancelled
         / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;

@@ -232,3 +232,10 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- CROWDSTRIKE / DL — cancel share of window (added 2026-12-19)
+-- CROWDSTRIKE / DL: each day's share of window cancellations.
+SELECT event_day, cancelled,
+  ROUND(100.0 * cancelled / SUM(cancelled) OVER (), 1) AS share_of_window_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

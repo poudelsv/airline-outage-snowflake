@@ -302,3 +302,10 @@ SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
   ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+-- NOTAM / AA — operations summary (added 2026-12-19)
+-- NOTAM / AA: operations summary for the window.
+SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA';

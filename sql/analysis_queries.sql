@@ -160,3 +160,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
 ORDER BY event_day;
+-- NEWARK / AA — daily schedule size (added 2026-12-19)
+-- NEWARK / AA: schedule size by day (pre-cancels shrink it).
+SELECT event_day, scheduled, control_scheduled,
+  scheduled - control_scheduled AS schedule_delta_vs_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

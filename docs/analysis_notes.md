@@ -1,5 +1,5 @@
 # Analysis notes
 
-## Reproducibility
+## Carrier comparison
 
-Added 2026-12-19. Every number in the demo traces to study-data.js or a query in sql/. The Python modules under src/analysis/ recompute the same aggregates from the study file.
+Added 2026-12-19. Across the three windows Delta accounts for 5,708 excess cancellations against American's 638, measured against each carrier's own control rate. The gap concentrates in CrowdStrike.

@@ -341,3 +341,10 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+-- NEWARK / AA — daily diversions (added 2026-12-19)
+-- NEWARK / AA: diversions by day.
+SELECT event_day, scheduled, diverted,
+  ROUND(100.0 * diverted / NULLIF(scheduled, 0), 2) AS diversion_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

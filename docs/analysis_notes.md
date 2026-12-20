@@ -1,5 +1,5 @@
 # Analysis notes
 
-## Event ranking
+## Methodology limits
 
-Added 2026-12-19. CROWDSTRIKE did the most damage: 6,178 excess cancellations at a 14.2% cancel rate vs a 1.2% control rate.
+Added 2026-12-19. Control days strip out weekday and schedule-size effects, not weather that landed on an event day. Excess is an estimate with a defensible baseline, not a flight-level attribution.

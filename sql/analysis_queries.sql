@@ -355,3 +355,13 @@ SELECT event_day, cancelled, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- NEWARK / DL — first day vs rest of window (added 2026-12-19)
+-- NEWARK / DL: first window day vs the rest.
+SELECT CASE WHEN event_day = (SELECT MIN(event_day) FROM HISTORICAL_DAILY
+              WHERE event_id = 'NEWARK' AND carrier = 'DL')
+            THEN 'first day' ELSE 'rest of window' END AS period,
+  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+GROUP BY period;

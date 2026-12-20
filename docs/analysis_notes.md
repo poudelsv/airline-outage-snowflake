@@ -1,5 +1,5 @@
 # Analysis notes
 
-## Carrier comparison
+## Demo guide
 
-Added 2026-12-19. Across the three windows Delta accounts for 5,708 excess cancellations against American's 638, measured against each carrier's own control rate. The gap concentrates in CrowdStrike.
+Added 2026-12-19. demo/app.py serves five pages: overview, event comparison, recovery curves, cost model, and methodology. Run with streamlit run demo/app.py.

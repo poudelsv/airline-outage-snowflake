@@ -225,3 +225,10 @@ SELECT event_day, measured, late, measured - late AS on_time_arrivals
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;
+-- NOTAM / DL — daily schedule size (added 2026-12-19)
+-- NOTAM / DL: schedule size by day (pre-cancels shrink it).
+SELECT event_day, scheduled, control_scheduled,
+  scheduled - control_scheduled AS schedule_delta_vs_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY event_day;

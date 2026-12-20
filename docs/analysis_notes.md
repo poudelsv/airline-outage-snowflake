@@ -1,5 +1,5 @@
 # Analysis notes
 
-## What would change the conclusion
+## Snowflake setup
 
-Added 2026-12-19. Flight-level BTS records with tail-level recovery data would sharpen the carrier comparison; the aggregate control-day design is the honest limit of the public data used here.
+Added 2026-12-19. airline_outages_load_and_analysis.sql loads the BTS extract and builds HISTORICAL_DAILY; the views in sql/views/ slice it by event and carrier for the demo.

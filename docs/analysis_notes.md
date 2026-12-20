@@ -1,5 +1,5 @@
 # Analysis notes
 
-## Data sources
+## Cost model notes
 
-Added 2026-12-19. History figures are BTS-derived aggregates in study-data.js; the Snowflake layer mirrors them through HISTORICAL_DAILY. December 3 is a modeled scenario, labelled as such everywhere it appears.
+Added 2026-12-19. The December 3 base case totals $132,700 against a $600,000/year backup system. Synthetic amounts; the value is the break-even framing, not the point estimate.

@@ -239,3 +239,11 @@ SELECT event_day, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY event_day;
+-- CROWDSTRIKE / AA — worst cancellation day (added 2026-12-19)
+-- CROWDSTRIKE / AA: worst cancellation day in the window.
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY cancelled DESC
+LIMIT 1;

@@ -257,3 +257,10 @@ SELECT SUM(cancelled) AS cancelled,
         / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA';
+-- NEWARK / DL — daily late arrival share (added 2026-12-19)
+-- NEWARK / DL: late arrival share by day.
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

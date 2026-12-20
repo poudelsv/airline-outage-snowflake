@@ -219,3 +219,9 @@ SELECT event_day, cancelled, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+-- NEWARK / DL — daily measured arrivals (added 2026-12-19)
+-- NEWARK / DL: measured arrivals by day.
+SELECT event_day, measured, late, measured - late AS on_time_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

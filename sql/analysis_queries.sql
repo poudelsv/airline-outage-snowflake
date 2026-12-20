@@ -348,3 +348,10 @@ SELECT event_day, scheduled, diverted,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;
+-- NOTAM / DL — late arrivals vs cancellations (added 2026-12-19)
+-- NOTAM / DL: late arrivals vs cancellations by day.
+SELECT event_day, cancelled, late,
+  ROUND(1.0 * late / NULLIF(cancelled, 0), 1) AS late_per_cancellation
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY event_day;

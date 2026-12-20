@@ -1,5 +1,5 @@
 # Analysis notes
 
-## Demo guide
+## What would change the conclusion
 
-Added 2026-12-19. demo/app.py serves five pages: overview, event comparison, recovery curves, cost model, and methodology. Run with streamlit run demo/app.py.
+Added 2026-12-19. Flight-level BTS records with tail-level recovery data would sharpen the carrier comparison; the aggregate control-day design is the honest limit of the public data used here.

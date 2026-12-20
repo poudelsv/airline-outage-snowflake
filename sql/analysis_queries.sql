@@ -296,3 +296,9 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
+-- NEWARK / AA — window late arrival share (added 2026-12-19)
+-- NEWARK / AA: window late arrival share.
+SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
+  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA';

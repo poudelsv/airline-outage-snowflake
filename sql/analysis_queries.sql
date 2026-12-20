@@ -187,3 +187,13 @@ SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
   SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+-- NOTAM / DL — last day vs rest of window (added 2026-12-19)
+-- NOTAM / DL: last window day vs the rest (recovery tail).
+SELECT CASE WHEN event_day = (SELECT MAX(event_day) FROM HISTORICAL_DAILY
+              WHERE event_id = 'NOTAM' AND carrier = 'DL')
+            THEN 'last day' ELSE 'rest of window' END AS period,
+  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+GROUP BY period;

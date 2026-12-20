@@ -247,3 +247,13 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY cancelled DESC
 LIMIT 1;
+-- NOTAM / AA — excess share of cancellations (added 2026-12-19)
+-- NOTAM / AA: excess as a share of all cancellations.
+SELECT SUM(cancelled) AS cancelled,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)) AS excess_canc,
+  ROUND(100.0 * SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA';

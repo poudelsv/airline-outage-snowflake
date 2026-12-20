@@ -167,3 +167,9 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;
+-- NOTAM / AA — daily measured arrivals (added 2026-12-19)
+-- NOTAM / AA: measured arrivals by day.
+SELECT event_day, measured, late, measured - late AS on_time_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

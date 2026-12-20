@@ -333,3 +333,11 @@ SELECT event_day, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;
+-- CROWDSTRIKE / AA — schedule vs control percent (added 2026-12-19)
+-- CROWDSTRIKE / AA: schedule size vs control, percent.
+SELECT event_day, scheduled, control_scheduled,
+  ROUND(100.0 * scheduled / NULLIF(control_scheduled, 0), 1)
+    AS schedule_pct_of_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

@@ -197,3 +197,10 @@ SELECT CASE WHEN event_day = (SELECT MAX(event_day) FROM HISTORICAL_DAILY
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 GROUP BY period;
+-- NEWARK / DL — daily schedule size (added 2026-12-19)
+-- NEWARK / DL: schedule size by day (pre-cancels shrink it).
+SELECT event_day, scheduled, control_scheduled,
+  scheduled - control_scheduled AS schedule_delta_vs_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

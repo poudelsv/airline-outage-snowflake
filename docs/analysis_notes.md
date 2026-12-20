@@ -1,5 +1,5 @@
 # Analysis notes
 
-## Snowflake setup
+## Event ranking
 
-Added 2026-12-19. airline_outages_load_and_analysis.sql loads the BTS extract and builds HISTORICAL_DAILY; the views in sql/views/ slice it by event and carrier for the demo.
+Added 2026-12-19. CROWDSTRIKE did the most damage: 6,178 excess cancellations at a 14.2% cancel rate vs a 1.2% control rate.

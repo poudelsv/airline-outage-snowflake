@@ -180,3 +180,10 @@ SELECT event_day, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;
+-- NEWARK / AA — total disruptions (added 2026-12-19)
+-- NEWARK / AA: total disruptions in the window.
+SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA';

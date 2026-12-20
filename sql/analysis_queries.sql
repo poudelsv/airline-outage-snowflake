@@ -326,3 +326,10 @@ SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
   MAX(cancelled) AS worst_day_cancelled
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+-- NEWARK / AA — cancel share of window (added 2026-12-19)
+-- NEWARK / AA: each day's share of window cancellations.
+SELECT event_day, cancelled,
+  ROUND(100.0 * cancelled / SUM(cancelled) OVER (), 1) AS share_of_window_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

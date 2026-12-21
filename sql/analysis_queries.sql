@@ -374,10 +374,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
--- NOTAM / AA — daily cancel rate (added 2026-12-20)
--- NOTAM / AA: cancel rate by day.
-SELECT event_day, scheduled, cancelled,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+-- NEWARK / DL — diversion share of disruptions (added 2026-12-20)
+-- NEWARK / DL: diversions as a share of disruptions.
+SELECT SUM(diverted) AS diverted, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(diverted)
+        / NULLIF(SUM(diverted) + SUM(cancelled), 0), 1) AS diversion_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'NEWARK' AND carrier = 'DL';

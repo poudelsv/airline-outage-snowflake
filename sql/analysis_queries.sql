@@ -374,10 +374,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
--- CROWDSTRIKE / DL — diversion share of disruptions (added 2026-12-20)
--- CROWDSTRIKE / DL: diversions as a share of disruptions.
-SELECT SUM(diverted) AS diverted, SUM(cancelled) AS cancelled,
-  ROUND(100.0 * SUM(diverted)
-        / NULLIF(SUM(diverted) + SUM(cancelled), 0), 1) AS diversion_share_pct
+-- CROWDSTRIKE / AA — daily diversions (added 2026-12-20)
+-- CROWDSTRIKE / AA: diversions by day.
+SELECT event_day, scheduled, diverted,
+  ROUND(100.0 * diverted / NULLIF(scheduled, 0), 2) AS diversion_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

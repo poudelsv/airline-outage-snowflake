@@ -382,11 +382,9 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
--- NOTAM / AA — cancel rate vs control (added 2026-12-21)
--- NOTAM / AA: window cancel rate vs control rate.
-SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
-  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
-  ROUND(100.0 * SUM(control_cancelled)
-        / SUM(control_scheduled), 1) AS control_rate_pct
+-- NEWARK / DL — window late arrival share (added 2026-12-21)
+-- NEWARK / DL: window late arrival share.
+SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
+  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA';
+WHERE event_id = 'NEWARK' AND carrier = 'DL';

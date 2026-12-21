@@ -374,10 +374,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
--- CROWDSTRIKE / AA — daily diversions (added 2026-12-20)
--- CROWDSTRIKE / AA: diversions by day.
-SELECT event_day, scheduled, diverted,
-  ROUND(100.0 * diverted / NULLIF(scheduled, 0), 2) AS diversion_rate_pct
+-- NOTAM / AA — daily cancel rate (added 2026-12-20)
+-- NOTAM / AA: cancel rate by day.
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
 ORDER BY event_day;

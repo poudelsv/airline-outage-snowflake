@@ -382,3 +382,11 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- NOTAM / DL — cancel rate vs control (added 2026-12-21)
+-- NOTAM / DL: window cancel rate vs control rate.
+SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
+  ROUND(100.0 * SUM(control_cancelled)
+        / SUM(control_scheduled), 1) AS control_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL';

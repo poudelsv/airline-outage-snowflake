@@ -428,12 +428,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NEWARK / AA — cumulative excess cancellations (added 2026-12-22)
--- NEWARK / AA: cumulative excess cancellations.
-SELECT event_day,
-  ROUND(SUM(cancelled - (control_cancelled * 1.0
-        / NULLIF(control_scheduled, 0)) * scheduled)
-        OVER (ORDER BY event_day)) AS cumulative_excess
+-- NEWARK / DL — average daily cancellations (added 2026-12-22)
+-- NEWARK / DL: average daily cancellations vs control.
+SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
+  ROUND(AVG(control_cancelled), 1) AS avg_daily_control_cancelled,
+  MAX(cancelled) AS worst_day_cancelled
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'NEWARK' AND carrier = 'DL';

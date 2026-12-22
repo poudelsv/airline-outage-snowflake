@@ -428,9 +428,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- CROWDSTRIKE / AA — window late arrival share (added 2026-12-22)
--- CROWDSTRIKE / AA: window late arrival share.
-SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
-  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
+-- CROWDSTRIKE / AA — operations summary (added 2026-12-22)
+-- CROWDSTRIKE / AA: operations summary for the window.
+SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';

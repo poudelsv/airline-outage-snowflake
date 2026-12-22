@@ -40,3 +40,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY cancelled DESC
 LIMIT 1;
+
+-- 2026-12-21 pass: CROWDSTRIKE / AA — operations summary
+SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';

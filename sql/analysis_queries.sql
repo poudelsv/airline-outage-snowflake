@@ -428,15 +428,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NEWARK / AA — recovery check vs control rate (added 2026-12-22)
--- NEWARK / AA: days still above the control cancel rate.
-SELECT event_day,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
-  ROUND(100.0 * control_cancelled
-        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct,
-  CASE WHEN cancelled * 1.0 / NULLIF(scheduled, 0)
-            > control_cancelled * 1.0 / NULLIF(control_scheduled, 0)
-       THEN 'above control' ELSE 'recovered' END AS status
+-- NOTAM / AA — peak late arrival day (added 2026-12-22)
+-- NOTAM / AA: peak late arrival day in the window.
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY late DESC
+LIMIT 1;

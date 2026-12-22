@@ -54,3 +54,12 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL';
+
+-- 2026-12-21 pass: NEWARK / AA — cumulative excess cancellations
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

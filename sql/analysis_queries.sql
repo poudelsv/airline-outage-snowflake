@@ -428,10 +428,9 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NEWARK / DL — daily diversions (added 2026-12-22)
--- NEWARK / DL: diversions by day.
-SELECT event_day, scheduled, diverted,
-  ROUND(100.0 * diverted / NULLIF(scheduled, 0), 2) AS diversion_rate_pct
+-- CROWDSTRIKE / AA — window late arrival share (added 2026-12-22)
+-- CROWDSTRIKE / AA: window late arrival share.
+SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
+  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'DL'
-ORDER BY event_day;
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';

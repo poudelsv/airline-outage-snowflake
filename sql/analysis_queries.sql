@@ -428,11 +428,15 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NEWARK / AA — cancel rate vs control (added 2026-12-22)
--- NEWARK / AA: window cancel rate vs control rate.
-SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
-  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
-  ROUND(100.0 * SUM(control_cancelled)
-        / SUM(control_scheduled), 1) AS control_rate_pct
+-- NEWARK / AA — recovery check vs control rate (added 2026-12-22)
+-- NEWARK / AA: days still above the control cancel rate.
+SELECT event_day,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
+  ROUND(100.0 * control_cancelled
+        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct,
+  CASE WHEN cancelled * 1.0 / NULLIF(scheduled, 0)
+            > control_cancelled * 1.0 / NULLIF(control_scheduled, 0)
+       THEN 'above control' ELSE 'recovered' END AS status
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'AA';
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

@@ -124,11 +124,9 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
 
--- 2026-12-22 pass: NOTAM / DL — cumulative excess cancellations
-SELECT event_day,
-  ROUND(SUM(cancelled - (control_cancelled * 1.0
-        / NULLIF(control_scheduled, 0)) * scheduled)
-        OVER (ORDER BY event_day)) AS cumulative_excess
+-- 2026-12-22 pass: NOTAM / DL — daily cancel rate
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;

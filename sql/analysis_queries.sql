@@ -397,3 +397,11 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+-- NEWARK / DL — worst cancellation day (added 2026-12-21)
+-- NEWARK / DL: worst cancellation day in the window.
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY cancelled DESC
+LIMIT 1;

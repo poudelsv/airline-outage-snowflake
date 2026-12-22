@@ -428,3 +428,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
+-- CROWDSTRIKE / DL — diversions vs late arrivals (added 2026-12-22)
+-- CROWDSTRIKE / DL: diversions vs late arrivals by day.
+SELECT event_day, diverted, late,
+  diverted + late AS disrupted_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

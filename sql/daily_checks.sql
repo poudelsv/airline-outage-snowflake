@@ -124,9 +124,9 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
 
--- 2026-12-22 pass: NEWARK / AA — operations summary
-SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
-  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
-  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
+-- 2026-12-22 pass: CROWDSTRIKE / AA — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'AA';
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

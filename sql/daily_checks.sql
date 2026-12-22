@@ -124,11 +124,9 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
 
--- 2026-12-22 pass: NEWARK / AA — recovery check vs control rate
-SELECT event_day,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
-  ROUND(100.0 * control_cancelled
-        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
+-- 2026-12-22 pass: NEWARK / AA — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;

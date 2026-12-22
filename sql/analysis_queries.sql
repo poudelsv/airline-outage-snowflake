@@ -428,10 +428,13 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NEWARK / DL — average daily cancellations (added 2026-12-22)
--- NEWARK / DL: average daily cancellations vs control.
-SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
-  ROUND(AVG(control_cancelled), 1) AS avg_daily_control_cancelled,
-  MAX(cancelled) AS worst_day_cancelled
+-- NEWARK / DL — last day vs rest of window (added 2026-12-22)
+-- NEWARK / DL: last window day vs the rest (recovery tail).
+SELECT CASE WHEN event_day = (SELECT MAX(event_day) FROM HISTORICAL_DAILY
+              WHERE event_id = 'NEWARK' AND carrier = 'DL')
+            THEN 'last day' ELSE 'rest of window' END AS period,
+  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'DL';
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+GROUP BY period;

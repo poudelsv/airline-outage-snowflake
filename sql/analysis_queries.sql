@@ -428,11 +428,12 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NOTAM / AA — peak late arrival day (added 2026-12-22)
--- NOTAM / AA: peak late arrival day in the window.
-SELECT event_day, measured, late,
-  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+-- NEWARK / AA — cumulative excess cancellations (added 2026-12-22)
+-- NEWARK / AA: cumulative excess cancellations.
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA'
-ORDER BY late DESC
-LIMIT 1;
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

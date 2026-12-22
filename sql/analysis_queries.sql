@@ -428,13 +428,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- NEWARK / DL — last day vs rest of window (added 2026-12-22)
--- NEWARK / DL: last window day vs the rest (recovery tail).
-SELECT CASE WHEN event_day = (SELECT MAX(event_day) FROM HISTORICAL_DAILY
-              WHERE event_id = 'NEWARK' AND carrier = 'DL')
-            THEN 'last day' ELSE 'rest of window' END AS period,
-  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
-  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
+-- CROWDSTRIKE / DL — worst cancellation day (added 2026-12-22)
+-- CROWDSTRIKE / DL: worst cancellation day in the window.
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'DL'
-GROUP BY period;
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY cancelled DESC
+LIMIT 1;

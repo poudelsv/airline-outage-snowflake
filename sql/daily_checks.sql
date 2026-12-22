@@ -123,3 +123,11 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+
+-- 2026-12-22 pass: CROWDSTRIKE / AA — daily excess cancellations
+SELECT event_day, scheduled, cancelled,
+  ROUND(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled) AS excess_canc
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

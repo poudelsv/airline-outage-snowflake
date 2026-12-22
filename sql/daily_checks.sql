@@ -71,3 +71,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY cancelled DESC
 LIMIT 1;
+
+-- 2026-12-21 pass: NOTAM / DL — daily excess cancellations
+SELECT event_day, scheduled, cancelled,
+  ROUND(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled) AS excess_canc
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY event_day;

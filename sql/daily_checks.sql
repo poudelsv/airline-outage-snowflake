@@ -124,9 +124,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
 
--- 2026-12-22 pass: NEWARK / DL — daily cancel rate
-SELECT event_day, scheduled, cancelled,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+-- 2026-12-22 pass: NOTAM / AA — cancel rate vs control
+SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
+  ROUND(100.0 * SUM(control_cancelled)
+        / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'DL'
-ORDER BY event_day;
+WHERE event_id = 'NOTAM' AND carrier = 'AA';

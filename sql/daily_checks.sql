@@ -124,10 +124,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
 
--- 2026-12-22 pass: CROWDSTRIKE / AA — daily excess cancellations
-SELECT event_day, scheduled, cancelled,
-  ROUND(cancelled - (control_cancelled * 1.0
-        / NULLIF(control_scheduled, 0)) * scheduled) AS excess_canc
+-- 2026-12-22 pass: CROWDSTRIKE / AA — cancel rate vs control
+SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
+  ROUND(100.0 * SUM(control_cancelled)
+        / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';

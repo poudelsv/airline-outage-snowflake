@@ -428,11 +428,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- CROWDSTRIKE / DL — worst cancellation day (added 2026-12-22)
--- CROWDSTRIKE / DL: worst cancellation day in the window.
-SELECT event_day, scheduled, cancelled,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+-- NEWARK / DL — daily diversions (added 2026-12-22)
+-- NEWARK / DL: diversions by day.
+SELECT event_day, scheduled, diverted,
+  ROUND(100.0 * diverted / NULLIF(scheduled, 0), 2) AS diversion_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
-ORDER BY cancelled DESC
-LIMIT 1;
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

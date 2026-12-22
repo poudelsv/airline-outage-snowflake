@@ -428,10 +428,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY late DESC
 LIMIT 1;
--- CROWDSTRIKE / DL — diversions vs late arrivals (added 2026-12-22)
--- CROWDSTRIKE / DL: diversions vs late arrivals by day.
-SELECT event_day, diverted, late,
-  diverted + late AS disrupted_arrivals
+-- NEWARK / AA — cancel rate vs control (added 2026-12-22)
+-- NEWARK / AA: window cancel rate vs control rate.
+SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
+  ROUND(100.0 * SUM(control_cancelled)
+        / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
-ORDER BY event_day;
+WHERE event_id = 'NEWARK' AND carrier = 'AA';

@@ -131,9 +131,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
 
--- 2026-12-23 pass: NOTAM / AA — daily late arrival share
-SELECT event_day, measured, late,
-  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+-- 2026-12-23 pass: NEWARK / DL — cancel rate vs control
+SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
+  ROUND(100.0 * SUM(control_cancelled)
+        / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'NEWARK' AND carrier = 'DL';

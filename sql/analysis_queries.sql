@@ -435,11 +435,13 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
--- NOTAM / AA — daily control baseline (added 2026-12-23)
--- NOTAM / AA: same-weekday control baseline by day.
-SELECT event_day, control_scheduled, control_cancelled,
-  ROUND(100.0 * control_cancelled
-        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
+-- NEWARK / DL — excess share of cancellations (added 2026-12-23)
+-- NEWARK / DL: excess as a share of all cancellations.
+SELECT SUM(cancelled) AS cancelled,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)) AS excess_canc,
+  ROUND(100.0 * SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'NEWARK' AND carrier = 'DL';

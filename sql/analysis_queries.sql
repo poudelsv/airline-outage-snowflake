@@ -435,3 +435,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+-- NEWARK / DL — total disruptions (added 2026-12-23)
+-- NEWARK / DL: total disruptions in the window.
+SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL';

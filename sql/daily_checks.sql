@@ -131,11 +131,9 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
 
--- 2026-12-23 pass: NEWARK / DL — recovery check vs control rate
-SELECT event_day,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
-  ROUND(100.0 * control_cancelled
-        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
+-- 2026-12-23 pass: NEWARK / DL — daily cancel rate
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;

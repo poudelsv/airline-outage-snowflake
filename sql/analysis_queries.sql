@@ -435,10 +435,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
--- NOTAM / AA — total disruptions (added 2026-12-23)
--- NOTAM / AA: total disruptions in the window.
+-- NOTAM / DL — total disruptions (added 2026-12-23)
+-- NOTAM / DL: total disruptions in the window.
 SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
   SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
   SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA';
+WHERE event_id = 'NOTAM' AND carrier = 'DL';

@@ -445,3 +445,10 @@ SELECT SUM(cancelled) AS cancelled,
         / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL';
+-- CROWDSTRIKE / DL — late arrivals vs cancellations (added 2026-12-23)
+-- CROWDSTRIKE / DL: late arrivals vs cancellations by day.
+SELECT event_day, cancelled, late,
+  ROUND(1.0 * late / NULLIF(cancelled, 0), 1) AS late_per_cancellation
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

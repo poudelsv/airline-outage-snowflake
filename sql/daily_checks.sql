@@ -140,11 +140,9 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;
 
--- 2026-12-23 pass: CROWDSTRIKE / AA — cumulative excess cancellations
-SELECT event_day,
-  ROUND(SUM(cancelled - (control_cancelled * 1.0
-        / NULLIF(control_scheduled, 0)) * scheduled)
-        OVER (ORDER BY event_day)) AS cumulative_excess
+-- 2026-12-23 pass: CROWDSTRIKE / DL — operations summary
+SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';

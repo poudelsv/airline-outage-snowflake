@@ -131,10 +131,9 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
 
--- 2026-12-23 pass: NOTAM / DL — cancel rate vs control
-SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
-  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
-  ROUND(100.0 * SUM(control_cancelled)
-        / SUM(control_scheduled), 1) AS control_rate_pct
+-- 2026-12-23 pass: NOTAM / AA — operations summary
+SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'DL';
+WHERE event_id = 'NOTAM' AND carrier = 'AA';

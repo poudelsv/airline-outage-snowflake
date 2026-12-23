@@ -435,10 +435,13 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
--- NOTAM / DL — total disruptions (added 2026-12-23)
--- NOTAM / DL: total disruptions in the window.
-SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
-  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
-  SUM(late) AS late_15min_plus
+-- NOTAM / DL — excess share of cancellations (added 2026-12-23)
+-- NOTAM / DL: excess as a share of all cancellations.
+SELECT SUM(cancelled) AS cancelled,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)) AS excess_canc,
+  ROUND(100.0 * SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL';

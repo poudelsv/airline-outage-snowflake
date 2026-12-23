@@ -435,13 +435,11 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
--- CROWDSTRIKE / DL — first day vs rest of window (added 2026-12-23)
--- CROWDSTRIKE / DL: first window day vs the rest.
-SELECT CASE WHEN event_day = (SELECT MIN(event_day) FROM HISTORICAL_DAILY
-              WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL')
-            THEN 'first day' ELSE 'rest of window' END AS period,
-  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
-  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
+-- NOTAM / AA — daily control baseline (added 2026-12-23)
+-- NOTAM / AA: same-weekday control baseline by day.
+SELECT event_day, control_scheduled, control_cancelled,
+  ROUND(100.0 * control_cancelled
+        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
-GROUP BY period;
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

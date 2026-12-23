@@ -435,10 +435,9 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
--- NOTAM / AA — cancel share of window (added 2026-12-23)
--- NOTAM / AA: each day's share of window cancellations.
-SELECT event_day, cancelled,
-  ROUND(100.0 * cancelled / SUM(cancelled) OVER (), 1) AS share_of_window_pct
+-- CROWDSTRIKE / DL — window late arrival share (added 2026-12-23)
+-- CROWDSTRIKE / DL: window late arrival share.
+SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
+  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NOTAM' AND carrier = 'AA'
-ORDER BY event_day;
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';

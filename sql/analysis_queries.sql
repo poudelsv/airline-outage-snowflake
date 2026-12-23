@@ -435,9 +435,13 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
--- CROWDSTRIKE / DL — window late arrival share (added 2026-12-23)
--- CROWDSTRIKE / DL: window late arrival share.
-SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
-  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
+-- CROWDSTRIKE / DL — first day vs rest of window (added 2026-12-23)
+-- CROWDSTRIKE / DL: first window day vs the rest.
+SELECT CASE WHEN event_day = (SELECT MIN(event_day) FROM HISTORICAL_DAILY
+              WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL')
+            THEN 'first day' ELSE 'rest of window' END AS period,
+  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+GROUP BY period;

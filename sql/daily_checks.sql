@@ -131,11 +131,9 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
 
--- 2026-12-23 pass: NEWARK / AA — cumulative excess cancellations
-SELECT event_day,
-  ROUND(SUM(cancelled - (control_cancelled * 1.0
-        / NULLIF(control_scheduled, 0)) * scheduled)
-        OVER (ORDER BY event_day)) AS cumulative_excess
+-- 2026-12-23 pass: NOTAM / AA — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
-WHERE event_id = 'NEWARK' AND carrier = 'AA'
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
 ORDER BY event_day;

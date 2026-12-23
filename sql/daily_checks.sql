@@ -131,9 +131,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
 
--- 2026-12-23 pass: CROWDSTRIKE / AA — daily cancel rate
-SELECT event_day, scheduled, cancelled,
-  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+-- 2026-12-23 pass: NOTAM / DL — cumulative excess cancellations
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
 FROM HISTORICAL_DAILY
-WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;

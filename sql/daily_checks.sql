@@ -435,3 +435,11 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+
+-- 2026-12-24 pass: NOTAM / AA — worst cancellation day
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY cancelled DESC
+LIMIT 1;

@@ -462,3 +462,9 @@ SELECT event_day, cancelled, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;
+-- NOTAM / DL — window late arrival share (added 2026-12-24)
+-- NOTAM / DL: window late arrival share.
+SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
+  ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL';

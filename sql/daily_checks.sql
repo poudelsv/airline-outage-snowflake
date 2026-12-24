@@ -242,3 +242,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
   AND 100.0 * cancelled / NULLIF(scheduled, 0) > 5
 ORDER BY event_day;
+
+-- 2026-12-24 pass: NOTAM / AA — daily cancel rate
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

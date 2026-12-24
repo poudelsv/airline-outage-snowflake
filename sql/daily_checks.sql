@@ -389,3 +389,10 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+
+-- 2026-12-24 pass: CROWDSTRIKE / DL — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

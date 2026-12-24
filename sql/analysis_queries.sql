@@ -489,3 +489,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- NOTAM / AA — daily diversions (added 2026-12-24)
+-- NOTAM / AA: diversions by day.
+SELECT event_day, scheduled, diverted,
+  ROUND(100.0 * diverted / NULLIF(scheduled, 0), 2) AS diversion_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

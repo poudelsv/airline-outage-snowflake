@@ -146,3 +146,10 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
 ORDER BY event_day;
+
+-- 2026-12-24 pass: NOTAM / DL — operations summary
+SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL';

@@ -196,3 +196,12 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
   AND 100.0 * late / NULLIF(measured, 0) > 30
 ORDER BY event_day;
+
+-- 2026-12-24 pass: NOTAM / DL — recovery check vs control rate
+SELECT event_day,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
+  ROUND(100.0 * control_cancelled
+        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY event_day;

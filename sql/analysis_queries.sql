@@ -468,3 +468,12 @@ SELECT SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus,
   ROUND(100.0 * SUM(late) / NULLIF(SUM(measured), 0), 1) AS late_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL';
+-- NOTAM / AA — cumulative excess cancellations (added 2026-12-24)
+-- NOTAM / AA: cumulative excess cancellations.
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

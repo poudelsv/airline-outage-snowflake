@@ -235,3 +235,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY cancelled DESC
 LIMIT 1;
+
+-- 2026-12-24 pass: NOTAM / DL — cancel rate above 5%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 5
+ORDER BY event_day;

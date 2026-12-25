@@ -570,3 +570,13 @@ SELECT event_day, control_scheduled, control_cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- NOTAM / DL — first day vs rest of window (added 2026-12-25)
+-- NOTAM / DL: first window day vs the rest.
+SELECT CASE WHEN event_day = (SELECT MIN(event_day) FROM HISTORICAL_DAILY
+              WHERE event_id = 'NOTAM' AND carrier = 'DL')
+            THEN 'first day' ELSE 'rest of window' END AS period,
+  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+GROUP BY period;

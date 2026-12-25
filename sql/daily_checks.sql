@@ -573,3 +573,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY cancelled DESC
 LIMIT 1;
+
+-- 2026-12-25 pass: CROWDSTRIKE / AA — excess cancellations above 2000
+SELECT event_day, scheduled, cancelled, control_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 2000
+ORDER BY event_day;

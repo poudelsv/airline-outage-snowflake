@@ -831,3 +831,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
   AND 100.0 * late / NULLIF(measured, 0) > 50
 ORDER BY event_day;
+
+-- 2026-12-25 pass: CROWDSTRIKE / AA — daily excess cancellations
+SELECT event_day, scheduled, cancelled,
+  ROUND(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled) AS excess_canc
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

@@ -839,3 +839,10 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+
+-- 2026-12-25 pass: CROWDSTRIKE / DL — late share above 30%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+  AND 100.0 * late / NULLIF(measured, 0) > 30
+ORDER BY event_day;

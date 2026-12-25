@@ -511,3 +511,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY late DESC
 LIMIT 1;
+-- CROWDSTRIKE / DL — average daily cancellations (added 2026-12-25)
+-- CROWDSTRIKE / DL: average daily cancellations vs control.
+SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
+  ROUND(AVG(control_cancelled), 1) AS avg_daily_control_cancelled,
+  MAX(cancelled) AS worst_day_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';

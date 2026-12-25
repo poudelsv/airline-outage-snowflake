@@ -545,3 +545,10 @@ SELECT SUM(cancelled) AS cancelled,
         / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+-- NOTAM / DL — average daily cancellations (added 2026-12-25)
+-- NOTAM / DL: average daily cancellations vs control.
+SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
+  ROUND(AVG(control_cancelled), 1) AS avg_daily_control_cancelled,
+  MAX(cancelled) AS worst_day_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL';

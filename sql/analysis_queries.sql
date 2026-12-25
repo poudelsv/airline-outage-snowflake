@@ -580,3 +580,10 @@ SELECT CASE WHEN event_day = (SELECT MIN(event_day) FROM HISTORICAL_DAILY
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 GROUP BY period;
+-- CROWDSTRIKE / AA — total disruptions (added 2026-12-25)
+-- CROWDSTRIKE / AA: total disruptions in the window.
+SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';

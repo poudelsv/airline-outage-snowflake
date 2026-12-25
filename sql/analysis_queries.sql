@@ -518,3 +518,10 @@ SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
   MAX(cancelled) AS worst_day_cancelled
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
+-- CROWDSTRIKE / DL — total disruptions (added 2026-12-25)
+-- CROWDSTRIKE / DL: total disruptions in the window.
+SELECT SUM(cancelled) + SUM(diverted) + SUM(late) AS total_disruptions,
+  SUM(cancelled) AS cancelled, SUM(diverted) AS diverted,
+  SUM(late) AS late_15min_plus
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';

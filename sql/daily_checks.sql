@@ -617,3 +617,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL';
+
+-- 2026-12-25 pass: NEWARK / AA — cancel rate above 20%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 20
+ORDER BY event_day;

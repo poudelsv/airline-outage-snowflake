@@ -706,3 +706,10 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA';
+
+-- 2026-12-25 pass: CROWDSTRIKE / AA — excess cancellations above 500
+SELECT event_day, scheduled, cancelled, control_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 500
+ORDER BY event_day;

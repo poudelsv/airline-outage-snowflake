@@ -780,3 +780,10 @@ SELECT event_day, measured, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+
+-- 2026-12-25 pass: CROWDSTRIKE / AA — cancel rate above 10%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 10
+ORDER BY event_day;

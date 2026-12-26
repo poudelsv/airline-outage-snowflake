@@ -1127,3 +1127,10 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+
+-- 2026-12-26 pass: NEWARK / DL — late share above 30%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+  AND 100.0 * late / NULLIF(measured, 0) > 30
+ORDER BY event_day;

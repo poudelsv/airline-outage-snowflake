@@ -996,3 +996,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+
+-- 2026-12-26 pass: NOTAM / DL — excess cancellations above 1000
+SELECT event_day, scheduled, cancelled, control_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+  AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 1000
+ORDER BY event_day;

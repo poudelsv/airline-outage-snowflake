@@ -603,3 +603,10 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+-- CROWDSTRIKE / DL — daily schedule size (added 2026-12-26)
+-- CROWDSTRIKE / DL: schedule size by day (pre-cancels shrink it).
+SELECT event_day, scheduled, control_scheduled,
+  scheduled - control_scheduled AS schedule_delta_vs_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;

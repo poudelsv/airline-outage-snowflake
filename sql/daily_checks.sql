@@ -937,3 +937,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
   AND 100.0 * cancelled / NULLIF(scheduled, 0) > 40
 ORDER BY event_day;
+
+-- 2026-12-26 pass: NOTAM / AA — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

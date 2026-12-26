@@ -617,3 +617,15 @@ SELECT SUM(diverted) AS diverted, SUM(cancelled) AS cancelled,
         / NULLIF(SUM(diverted) + SUM(cancelled), 0), 1) AS diversion_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+-- CROWDSTRIKE / AA — recovery check vs control rate (added 2026-12-26)
+-- CROWDSTRIKE / AA: days still above the control cancel rate.
+SELECT event_day,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
+  ROUND(100.0 * control_cancelled
+        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct,
+  CASE WHEN cancelled * 1.0 / NULLIF(scheduled, 0)
+            > control_cancelled * 1.0 / NULLIF(control_scheduled, 0)
+       THEN 'above control' ELSE 'recovered' END AS status
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

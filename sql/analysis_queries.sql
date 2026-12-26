@@ -672,3 +672,10 @@ SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
   MAX(cancelled) AS worst_day_cancelled
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA';
+-- CROWDSTRIKE / AA — diversions vs late arrivals (added 2026-12-26)
+-- CROWDSTRIKE / AA: diversions vs late arrivals by day.
+SELECT event_day, diverted, late,
+  diverted + late AS disrupted_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY event_day;

@@ -1141,3 +1141,12 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
   AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 1000
 ORDER BY event_day;
+
+-- 2026-12-26 pass: NEWARK / AA — recovery check vs control rate
+SELECT event_day,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct,
+  ROUND(100.0 * control_cancelled
+        / NULLIF(control_scheduled, 0), 1) AS control_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

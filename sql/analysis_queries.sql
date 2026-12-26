@@ -610,3 +610,10 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY event_day;
+-- CROWDSTRIKE / AA — diversion share of disruptions (added 2026-12-26)
+-- CROWDSTRIKE / AA: diversions as a share of disruptions.
+SELECT SUM(diverted) AS diverted, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(diverted)
+        / NULLIF(SUM(diverted) + SUM(cancelled), 0), 1) AS diversion_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';

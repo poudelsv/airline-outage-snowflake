@@ -665,3 +665,10 @@ SELECT CASE WHEN event_day = (SELECT MAX(event_day) FROM HISTORICAL_DAILY
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
 GROUP BY period;
+-- NOTAM / AA — average daily cancellations (added 2026-12-26)
+-- NOTAM / AA: average daily cancellations vs control.
+SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
+  ROUND(AVG(control_cancelled), 1) AS avg_daily_control_cancelled,
+  MAX(cancelled) AS worst_day_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA';

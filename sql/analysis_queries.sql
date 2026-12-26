@@ -629,3 +629,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY event_day;
+-- NOTAM / AA — diversions vs late arrivals (added 2026-12-26)
+-- NOTAM / AA: diversions vs late arrivals by day.
+SELECT event_day, diverted, late,
+  diverted + late AS disrupted_arrivals
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

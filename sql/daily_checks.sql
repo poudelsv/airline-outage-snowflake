@@ -1513,3 +1513,10 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
+
+-- 2026-12-27 pass: NEWARK / DL — cancel rate above 10%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 10
+ORDER BY event_day;

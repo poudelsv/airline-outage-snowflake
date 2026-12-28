@@ -1934,3 +1934,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
   AND 100.0 * late / NULLIF(measured, 0) > 60
 ORDER BY event_day;
+
+-- 2026-12-28 pass: NEWARK / DL — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

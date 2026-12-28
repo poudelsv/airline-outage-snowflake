@@ -757,3 +757,11 @@ SELECT SUM(cancelled) AS cancelled,
         / NULLIF(SUM(cancelled), 0), 1) AS excess_share_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+-- NOTAM / DL — peak late arrival day (added 2026-12-28)
+-- NOTAM / DL: peak late arrival day in the window.
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+ORDER BY late DESC
+LIMIT 1;

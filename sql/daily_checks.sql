@@ -1948,3 +1948,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
   AND 100.0 * cancelled / NULLIF(scheduled, 0) > 10
 ORDER BY event_day;
+
+-- 2026-12-28 pass: NOTAM / DL — excess cancellations above 500
+SELECT event_day, scheduled, cancelled, control_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+  AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 500
+ORDER BY event_day;

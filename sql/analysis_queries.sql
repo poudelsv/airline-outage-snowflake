@@ -732,3 +732,11 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+-- NEWARK / AA — schedule vs control percent (added 2026-12-28)
+-- NEWARK / AA: schedule size vs control, percent.
+SELECT event_day, scheduled, control_scheduled,
+  ROUND(100.0 * scheduled / NULLIF(control_scheduled, 0), 1)
+    AS schedule_pct_of_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

@@ -2575,3 +2575,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
   AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 0
 ORDER BY event_day;
+
+-- 2026-12-29 pass: NEWARK / AA — cancel rate above 10%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 10
+ORDER BY event_day;

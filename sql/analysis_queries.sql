@@ -780,3 +780,10 @@ SELECT event_day, scheduled, control_scheduled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;
+-- NEWARK / AA — average daily cancellations (added 2026-12-29)
+-- NEWARK / AA: average daily cancellations vs control.
+SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
+  ROUND(AVG(control_cancelled), 1) AS avg_daily_control_cancelled,
+  MAX(cancelled) AS worst_day_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA';

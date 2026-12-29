@@ -787,3 +787,10 @@ SELECT ROUND(AVG(cancelled), 1) AS avg_daily_cancelled,
   MAX(cancelled) AS worst_day_cancelled
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+-- NEWARK / DL — daily cancel rate (added 2026-12-29)
+-- NEWARK / DL: cancel rate by day.
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

@@ -2872,3 +2872,12 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
   AND 100.0 * cancelled / NULLIF(scheduled, 0) > 20
 ORDER BY event_day;
+
+-- 2026-12-30 pass: NEWARK / DL — cumulative excess cancellations
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

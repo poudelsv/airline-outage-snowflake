@@ -2612,3 +2612,10 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+
+-- 2026-12-30 pass: NOTAM / AA — cancel rate above 2%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 2
+ORDER BY event_day;

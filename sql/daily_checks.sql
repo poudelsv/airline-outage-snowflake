@@ -2649,3 +2649,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
   AND 100.0 * late / NULLIF(measured, 0) > 40
 ORDER BY event_day;
+
+-- 2026-12-30 pass: CROWDSTRIKE / DL — worst cancellation day
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY cancelled DESC
+LIMIT 1;

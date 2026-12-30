@@ -2657,3 +2657,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY cancelled DESC
 LIMIT 1;
+
+-- 2026-12-30 pass: CROWDSTRIKE / DL — late share above 40%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+  AND 100.0 * late / NULLIF(measured, 0) > 40
+ORDER BY event_day;

@@ -801,3 +801,11 @@ SELECT event_day, diverted, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- NOTAM / AA — schedule vs control percent (added 2026-12-30)
+-- NOTAM / AA: schedule size vs control, percent.
+SELECT event_day, scheduled, control_scheduled,
+  ROUND(100.0 * scheduled / NULLIF(control_scheduled, 0), 1)
+    AS schedule_pct_of_control
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+ORDER BY event_day;

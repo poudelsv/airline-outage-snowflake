@@ -2943,3 +2943,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
 ORDER BY event_day;
+
+-- 2026-12-30 pass: NEWARK / AA — cancel rate above 25%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 25
+ORDER BY event_day;

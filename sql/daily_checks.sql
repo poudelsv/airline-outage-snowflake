@@ -3463,3 +3463,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
   AND 100.0 * late / NULLIF(measured, 0) > 50
 ORDER BY event_day;
+
+-- 2026-12-31 pass: NOTAM / AA — cancel rate above 40%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 40
+ORDER BY event_day;

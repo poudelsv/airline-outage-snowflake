@@ -3320,3 +3320,10 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA';
+
+-- 2026-12-31 pass: NEWARK / DL — cancel rate above 40%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 40
+ORDER BY event_day;

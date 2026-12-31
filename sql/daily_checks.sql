@@ -3359,3 +3359,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
   AND 100.0 * cancelled / NULLIF(scheduled, 0) > 40
 ORDER BY event_day;
+
+-- 2026-12-31 pass: CROWDSTRIKE / AA — excess cancellations above 100
+SELECT event_day, scheduled, cancelled, control_cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND cancelled - (control_cancelled * 1.0 / NULLIF(control_scheduled, 0)) * scheduled > 100
+ORDER BY event_day;

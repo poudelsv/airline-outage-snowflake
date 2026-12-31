@@ -3206,3 +3206,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL';
+
+-- 2026-12-31 pass: NEWARK / DL — daily late arrival share
+SELECT event_day, measured, late,
+  ROUND(100.0 * late / NULLIF(measured, 0), 1) AS late_share_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+ORDER BY event_day;

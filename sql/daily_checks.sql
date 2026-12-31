@@ -3266,3 +3266,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
   AND 100.0 * late / NULLIF(measured, 0) > 20
 ORDER BY event_day;
+
+-- 2026-12-31 pass: NOTAM / DL — late share above 50%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'DL'
+  AND 100.0 * late / NULLIF(measured, 0) > 50
+ORDER BY event_day;

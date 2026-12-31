@@ -3087,3 +3087,11 @@ SELECT event_day, measured, late,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'DL'
 ORDER BY event_day;
+
+-- 2026-12-31 pass: CROWDSTRIKE / AA — worst cancellation day
+SELECT event_day, scheduled, cancelled,
+  ROUND(100.0 * cancelled / NULLIF(scheduled, 0), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+ORDER BY cancelled DESC
+LIMIT 1;

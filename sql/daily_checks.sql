@@ -3409,3 +3409,10 @@ SELECT COUNT(*) AS window_days, SUM(scheduled) AS scheduled,
   SUM(measured) AS measured_arrivals, SUM(late) AS late_15min_plus
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA';
+
+-- 2026-12-31 pass: CROWDSTRIKE / AA — late share above 50%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND 100.0 * late / NULLIF(measured, 0) > 50
+ORDER BY event_day;

@@ -3095,3 +3095,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
 ORDER BY cancelled DESC
 LIMIT 1;
+
+-- 2026-12-31 pass: CROWDSTRIKE / AA — cancel rate above 15%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 15
+ORDER BY event_day;

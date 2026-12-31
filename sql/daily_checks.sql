@@ -3102,3 +3102,11 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
   AND 100.0 * cancelled / NULLIF(scheduled, 0) > 15
 ORDER BY event_day;
+
+-- 2026-12-31 pass: NOTAM / AA — cancel rate vs control
+SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct,
+  ROUND(100.0 * SUM(control_cancelled)
+        / SUM(control_scheduled), 1) AS control_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA';

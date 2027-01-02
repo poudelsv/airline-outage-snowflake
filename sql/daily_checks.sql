@@ -3671,3 +3671,10 @@ SELECT event_day,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
 ORDER BY event_day;
+
+-- 2027-01-01 pass: NOTAM / AA — late share above 10%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+  AND 100.0 * late / NULLIF(measured, 0) > 10
+ORDER BY event_day;

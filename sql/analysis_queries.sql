@@ -837,3 +837,13 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY event_day;
+-- CROWDSTRIKE / AA — first day vs rest of window (added 2027-01-01)
+-- CROWDSTRIKE / AA: first window day vs the rest.
+SELECT CASE WHEN event_day = (SELECT MIN(event_day) FROM HISTORICAL_DAILY
+              WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA')
+            THEN 'first day' ELSE 'rest of window' END AS period,
+  SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
+  ROUND(100.0 * SUM(cancelled) / SUM(scheduled), 1) AS cancel_rate_pct
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+GROUP BY period;

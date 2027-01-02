@@ -3924,3 +3924,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NEWARK' AND carrier = 'AA'
   AND 100.0 * late / NULLIF(measured, 0) > 10
 ORDER BY event_day;
+
+-- 2027-01-01 pass: CROWDSTRIKE / AA — cancel rate above 15%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 15
+ORDER BY event_day;

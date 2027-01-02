@@ -3700,3 +3700,10 @@ SELECT SUM(scheduled) AS scheduled, SUM(cancelled) AS cancelled,
         / SUM(control_scheduled), 1) AS control_rate_pct
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'AA';
+
+-- 2027-01-01 pass: NOTAM / AA — late share above 20%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NOTAM' AND carrier = 'AA'
+  AND 100.0 * late / NULLIF(measured, 0) > 20
+ORDER BY event_day;

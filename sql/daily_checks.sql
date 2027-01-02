@@ -3707,3 +3707,12 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'AA'
   AND 100.0 * late / NULLIF(measured, 0) > 20
 ORDER BY event_day;
+
+-- 2027-01-01 pass: NEWARK / AA — cumulative excess cancellations
+SELECT event_day,
+  ROUND(SUM(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled)
+        OVER (ORDER BY event_day)) AS cumulative_excess
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'AA'
+ORDER BY event_day;

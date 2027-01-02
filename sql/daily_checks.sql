@@ -3989,3 +3989,10 @@ FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
   AND 100.0 * late / NULLIF(measured, 0) > 20
 ORDER BY event_day;
+
+-- 2027-01-01 pass: NEWARK / DL — cancel rate above 15%
+SELECT event_day, scheduled, cancelled
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+  AND 100.0 * cancelled / NULLIF(scheduled, 0) > 15
+ORDER BY event_day;

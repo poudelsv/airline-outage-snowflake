@@ -3612,3 +3612,10 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
 ORDER BY event_day;
+
+-- 2027-01-01 pass: NEWARK / DL — late share above 10%
+SELECT event_day, measured, late
+FROM HISTORICAL_DAILY
+WHERE event_id = 'NEWARK' AND carrier = 'DL'
+  AND 100.0 * late / NULLIF(measured, 0) > 10
+ORDER BY event_day;

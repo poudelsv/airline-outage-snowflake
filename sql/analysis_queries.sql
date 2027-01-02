@@ -829,3 +829,11 @@ SELECT event_day, scheduled, cancelled,
 FROM HISTORICAL_DAILY
 WHERE event_id = 'NOTAM' AND carrier = 'DL'
 ORDER BY event_day;
+-- CROWDSTRIKE / DL — daily excess cancellations (added 2027-01-01)
+-- CROWDSTRIKE / DL: excess cancellations by day vs control rate.
+SELECT event_day, scheduled, cancelled,
+  ROUND(cancelled - (control_cancelled * 1.0
+        / NULLIF(control_scheduled, 0)) * scheduled) AS excess_canc
+FROM HISTORICAL_DAILY
+WHERE event_id = 'CROWDSTRIKE' AND carrier = 'DL'
+ORDER BY event_day;
